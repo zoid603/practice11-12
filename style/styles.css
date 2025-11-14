@@ -11,6 +11,15 @@
 
     --gradient-primary: linear-gradient(135deg, #667eea 0%, var(--color-secondary) 100%);
 
+/* Центровка заголовка и содержимого контактов */
+.contacts {
+    text-align: center;
+}
+
+.contacts__title,
+.contacts__list {
+    text-align: center;
+}
     
     --brand-html: #e34c26;
     --brand-css: #264de4;
@@ -18,6 +27,18 @@
 
     
     --shadow-sm: 0 2px 5px rgba(0,0,0,0.08);
+
+dialog {
+    max-width: 680px;
+    width: 90%;
+    margin: 0 auto;
+    position: relative;
+}
+
+dialog h2 {
+    text-align: center;
+    margin-top: 0;
+}
     --shadow-md: 0 6px 20px rgba(0,0,0,0.12);
     --radius: 12px;
     --transition-fast: 0.18s ease;
@@ -32,10 +53,15 @@
     --space-xl: 48px;
 
     
+/* Центровка кнопки открытия модалки */
+#openDialog {
+    display: block;
+    margin: 1.25rem auto;
+}
     --font-family-base: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --font-size-base: 16px;
-    --font-size-lg: 1.25rem; /* ~20px */
-    --font-size-xl: 1.875rem; /* ~30px */
+    --font-size-lg: 1.25rem; 
+    --font-size-xl: 1.875rem; 
     --line-height-base: 1.6;
 
     
@@ -189,7 +215,9 @@ body {
     margin-bottom: var(--space-xs);
 }
 
-.profile__group { color: var(--color-accent); font-size: 1rem; }
+.profile__group { color: var(--color-accent); 
+    font-size: 1rem; 
+}
 
 /* Блок about */
 .about {
@@ -211,11 +239,20 @@ body {
 }
 
 /* Блок skills */
-.skills { margin-bottom: var(--space-md); }
+.skills { 
+    margin-bottom: var(--space-md);
+}
 
-.skills__title { color: var(--color-text); margin-bottom: var(--space-sm); font-size: var(--font-size-lg); }
+.skills__title { 
+    color: var(--color-text);
+    margin-bottom: var(--space-sm);
+    font-size: var(--font-size-lg);
+}
 
-.skills__list { display: flex; gap: var(--space-sm); flex-wrap: wrap; }
+.skills__list { 
+    display: flex;
+    gap: var(--space-sm);
+    flex-wrap: wrap; }
 
 /* Skill badges */
 .skill {
@@ -226,13 +263,16 @@ body {
     transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
-.skill:hover, .skill:focus { transform: translateY(-4px); box-shadow: var(--shadow-sm); }
+.skill:hover, .skill:focus {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-sm); 
+}
 
 .skill--html { background: var(--brand-html); }
 .skill--css  { background: var(--brand-css); }
 .skill--js   { background: var(--brand-js); color: var(--color-text); }
 
-/* Блок projects */
+
 .projects__title {
     color: var(--color-primary);
     margin-bottom: var(--space-md);
@@ -255,10 +295,16 @@ body {
     transition: transform var(--transition), box-shadow var(--transition);
 }
 
-.project-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+.project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-md);
+}
 
-.project-card__title { color: var(--color-text); margin-bottom: var(--space-xs); }
-.project-card__desc  { color: var(--color-muted); }
+.project-card__title {
+    color: var(--color-text);
+    margin-bottom: var(--space-xs); 
+}
+.project-card__desc  {color: var(--color-muted)}
 
 /* Блок footer */
 .footer {
@@ -288,8 +334,6 @@ body {
         grid-template-columns: 1fr;
     }
 }
-
-/* Добавляем в конец файла styles.css */
 
 /* Блок news */
 .news {
@@ -377,7 +421,7 @@ body {
     color:var(--color-text);
 }
 
-/* Buttons (BEM .btn) */
+
 .btn {
     display: inline-block;
     padding: var(--btn-padding);
@@ -389,7 +433,10 @@ body {
     transition: transform var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast);
 }
 
-.btn:focus { outline: 2px solid rgba(255,255,255,0.12); outline-offset: 2px; }
+.btn:focus {
+    outline: 2px solid rgba(255,255,255,0.12);
+    outline-offset: 2px;
+}
 .btn:hover { transform: translateY(-3px); }
 .btn:active { transform: translateY(0); opacity: 0.95; }
 
@@ -415,7 +462,7 @@ body {
     margin-top: var(--space-md);
 }
 
-/* BEM: product block */
+
 .product {
     background: var(--color-surface);
     padding: var(--space-md);
@@ -470,7 +517,6 @@ body {
     display: inline-block;
 }
 
-/* Product modifiers */
 .product--discount .product__price { color: #e74c3c; }
 .product--discount .product__badge { display: inline-block;
     background: #e74c3c;
@@ -549,7 +595,6 @@ dialog::backdrop {
 } 
 
 /* ===== АДАПТИВНОСТЬ ===== */
- /* Новое: Медиа-запросы для мобильных устройств */
  @media (max-width: 768px) { 
     .nav-list { 
         flex-direction: column; 
