@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+        <title>Товары</title>
+        <link rel="stylesheet" href="../style/styles.css">
+    </head>
+    <body>
+        <div class="page">
+
+        <header class="header">
+            <h1 class="header__title">Моё портфолио</h1>
+            <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+                <span class="theme-toggle__icon">🌙</span>
+            </button>
+        </header>
+
+
+        <nav class="nav">
+            <ul class="nav__list">
+                <li class="nav__item">
+                    <a class="nav__link" href="../index_v1.html">Главная</a>
+                </li>
+                <li class="nav__item nav__item--active">
+                    <a class="nav__link" href="goods.html">Товары</a>
+                </li>
+                <li class="nav__item">
+                    <a class="nav__link" href="practices.html">Практики</a>
+                </li>
+                <li class="nav__item">
+                    <a class="nav__link" href="news.html">Новости</a>
+                </li>
+                <li class="nav__item">
+                    <a class="nav__link" href="contacts.html">Контакты</a>
+                </li>
+            </ul>
+        </nav>
+
+            </nav> 
+
+            <main class="main">
+                <section class="products">
+
+                    <h2 class="products__title">Каталог товаров</h2>
+
+                    <div class="products__list">
+                        <article class="product">
+                            <img class="product__img" src="../images/img1.jpg" alt="Фото товара1">
+                            <div class="product__info">
+                                <h3 class="product__name">Микроволновка</h3>
+                                <p class="product__description">Хорошая микроволновка, очень хорошая микроволновка</p>
+                                <p class="product__price">24 990Р</p>
+                                <div class="product__actions">
+                                    <button class="btn btn--primary product__button">Купить</button>
+                                </div>
+                            </div>
+                        </article>
+                    
+                        
+
+                        <article class="product product--discount">
+                            <img class="product__img" src="../images/img2.jpg" alt="Фото товара2">
+                            <div class="product__info">
+                                <h3 class="product__name">Тарелка с фруктами <span class="product__badge">-15%</span></h3>
+                                <p class="product__description">Фрукты там... Ягоды</p>
+                                <p class="product__price">1 699Р</p>
+                                <div class="product__actions">
+                                    <button class="btn btn--primary product__button">Купить</button>
+                                </div>
+                            </div>
+                        </article>
+                    
+
+                        <article class="product">
+                            <img class="product__img" src="../images/img3.jpg" alt="Фото товара3">
+                            <div class="product__info">
+                                <h3 class="product__name">Эгида</h3>
+                                <p class="product__description">Эгида</p>
+                                <p class="product__price">1 Int</p>
+                                <div class="product__actions">
+                                    <button class="btn btn--primary product__button">Купить</button>
+                                </div>
+                            </div>
+                        </article>
+
+                    </div>
+                </section>
+            </main>
+
+        <footer class="footer">
+            <p class="footer__text">&copy; 2024 Мой сайт</p>
+        </footer>
+        </div>
+        <script src="../light-dark_toggle.js"></script>
+    </body>
+</html>

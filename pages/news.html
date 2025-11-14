@@ -1,59 +1,80 @@
 <!DOCTYPE html>
 <html lang="ru">
-    <head class="">
+    <head>
         <meta chraset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
         <title>Новости</title>
         <link rel="stylesheet" href="../style/styles.css">
     </head>
     <body>
-        <div class="page-container">
+        <div class="page">
 
             <header class="header">
-                <h1>Новости</h1>
+                <h1 class="header__title">Моё портфолио</h1>
+                <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+                    <span class="theme-toggle__icon">🌙</span>
+                </button>
             </header>
-            <nav class="nav"> 
 
-                <ul class="nav-list"> 
-                    <li class="nav-item"><a class="nav-link"  href="../index.html">Главная</a></li> 
-                    <li class="nav-item"><a class="nav-link"  href="news.html">Новости</a></li> 
-                    <li class="nav-item"><a class="nav-link" href="practices.html">Практики</a></li>  
-                    <li class="nav-item"><a class="nav-link"  href="goods.html">Товары</a></li> 
-                    <li class="nav-item"><a class="nav-link" href="contacts.html">Контакты</a></li> 
-                </ul> 
+            <nav class="nav">
+                <ul class="nav__list">
+                    <li class="nav__item">
+                        <a class="nav__link" href="../index.html">Главная</a>
+                    </li>
+                    <li class="nav__item nav__item--active">
+                        <a class="nav__link" href="news.html">Новости</a>
+                    </li>
 
+
+                    <li class="nav__item">
+                        <a class="nav__link" href="practices.html">Практики</a>
+                    </li>
+
+
+                    <li class="nav__item">
+                        <a class="nav__link" href="goods.html">Товары</a>
+                    </li>
+
+                    <li class="nav__item">
+                        <a class="nav__link" href="contacts.html">Контакты</a>
+                    </li>
+                </ul>
             </nav>
 
-            <main class="content">
-                <section class="news-section">
-                    <article class="news-block">
+            <main class="main">
+                <section class="news">
+                    <div class="news__list">
+                        <h2 class="news__title">Последние новости</h2>
+                        <article class="news-item">
 
-                        <h1 class="section-title">Новость1</h1>
-                        <b class="news-date">01.01.2025 12:00 </b>
-                        <p class=" news-text">Текст новости 1 вцлзфтв цфлт фцзт фцзт льфцл ьфлдт ы фцлдт ыфт цлдтф лытфл ц</p>
+                            <h1 class="news-item__title">Новость1</h1>
+                            <b class="news-item__date">01.01.2025 12:00 </b>
+                            <p class=" news-item__text">Текст новости 1 вцлзфтв цфлт фцзт фцзт льфцл ьфлдт ы фцлдт ыфт цлдтф лытфл ц</p>
 
-                    </article>
+                        </article>
 
-                    <article class="news-block">
+                        <article class="news-item">
 
-                        <h1 class="section-title">Новость2</h1>
-                        <b class="news-date">01.01.2025 12:00 </b>
-                        <p class="news-text">Текст новости 2 вц флдцфт длфтцвлтфц лфцт длфтцдл тфцдлт длтфцдвт цфт тцвт</p>
+                            <h1 class="news-item__title">Новость2</h1>
+                            <b class="news-item__date">01.01.2025 12:00 </b>
+                            <p class="news-item__text">Текст новости 2 вц флдцфт длфтцвлтфц лфцт длфтцдл тфцдлт длтфцдвт цфт тцвт</p>
 
-                    </article>
+                        </article>
 
-                    <article class="news-block">
+                        <article class="news-item">
 
-                        <h1 class="section-title">Новость3</h1>
-                        <b class="news-date">01.01.2025 12:00 </b>
-                        <p class="news-text">Текст новости 3 вцфт лвцтф лтцлжф вщфлцьв щцзфвь цфщзьв фцщв ьфцщв ф</p>
-                        
-                    </article>
+                            <h1 class="news-item__title">Новость3</h1>
+                            <b class="news-item__date">01.01.2025 12:00 </b>
+                            <p class="news-item__text">Текст новости 3 вцфт лвцтф лтцлжф вщфлцьв щцзфвь цфщзьв фцщв ьфцщв ф</p>
+                            
+                        </article>
+                    </div>
                 </section>
             </main>
             <footer class="footer">
-                <p>Футер</p>
-            </footer> 
+                <p class="footer__text">&copy; 2024 Мой сайт</p>
+            </footer>
         </div>
+        <script src="../light-dark_toggle.js"></script>
     </body>
 </html>

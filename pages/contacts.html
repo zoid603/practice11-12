@@ -7,54 +7,72 @@
         <link rel="stylesheet" href="../style/styles.css">
     </head>
     <body>
-        <div class="page-container">
+        <div class="page">
 
-            <header class="header">
-                <h1>Контакты</h1>
-            </header>
+        <header class="header">
+            <h1 class="header__title">Моё портфолио</h1>
+            <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+                <span class="theme-toggle__icon">🌙</span>
+            </button>
+        </header>
 
-                <nav class="nav"> 
+            <nav class="nav"> 
+                <ul class="nav__list">
+                    <li class="nav__item">
+                        <a class="nav__link" href="../index.html">Главная</a>
+                    </li>
+                    <li class="nav__item">
+                        <a class="nav__link" href="news.html">Новости</a>
+                    </li>
 
-                <ul class="nav-list"> 
-                    <li class="nav-item"><a class="nav-link"  href="../index.html">Главная</a></li> 
-                    <li class="nav-item"><a class="nav-link"  href="news.html">Новости</a></li> 
-                    <li class="nav-item"><a class="nav-link" href="practices.html">Практики</a></li>  
-                    <li class="nav-item"><a class="nav-link"  href="goods.html">Товары</a></li> 
-                    <li class="nav-item"><a class="nav-link" href="contacts.html">Контакты</a></li> 
-                </ul> 
 
+                    <li class="nav__item">
+                        <a class="nav__link" href="practices.html">Практики</a>
+                    </li>
+
+
+                    <li class="nav__item nav__item--active">
+                        <a class="nav__link" href="goods.html">Товары</a>
+                    </li>
+
+                    <li class="nav__item">
+                        <a class="nav__link" href="contacts.html">Контакты</a>
+                    </li>
+                </ul>
             </nav> 
-                <main class="content">
-                    <h2 class="section-title">Контакты</h2>
-                    <section class = "contacts-container">
-                        <section class="contacts-block">
-                            <h3>Адресс электронной почты:</h3>
-                            <p>blablabla@mirea.ru</p>
+                <main class="main">
+                    <div class="contacts">
+                        <h2 class="contacts__title">Контакты</h2>
+                        <section class = "contacts-list">
+                            <section class="contact-item">
+                                <h3 class="contact-item__title">Адресс электронной почты:</h3>
+                                <p class="contact-item__value">blablabla@mirea.ru</p>
+                            </section>
+                            
+                            <section class="contact-item">
+                                <h3 class="contact-item__title">Адрес:</h3>
+                                <p class="contact-item__value">г. Москва ул. Пушкина д. Колотушкина</p>
+                            </section>
+
+                            <section class="contact-item">
+                                <h3 class="contact-item__title">Телефон</h3>
+                                <p class="contact-item__value">+7 (123) 456-78-90</p>
+
+                            </section>
+
+                            <section class="contact-item">
+                                <h3 class="contact-item__title">Время работы</h3>
+                                <p class="contact-item__value">Пн-Пт: 8:00-18:00</p>
+
+                            </section>
                         </section>
-                        
-                        <section class="contacts-block">
-                            <h3>Адрес:</h3>
-                            <p>г. Москва ул. Пушкина д. Колотушкина</p>
-                        </section>
+                        </div>
+                        <button id="openDialog" type="button" class="btn btn--primary">Связаться с нами</button>
 
-                        <section class="contacts-block">
-                            <h3>Телефон</h3>
-                            <p>+7 (123) 456-78-90</p>
-
-                        </section>
-
-                        <section class="contacts-block">
-                            <h3>Время работы</h3>
-                            <p>Пн-Пт: 8:00-18:00</p>
-
-                        </section>
-                
-                        <button id="openDialog" type="button">Связаться с нами</button>
-
-                            <dialog id="contactDialog" aria-labelledby="dialogTitle">
+                            <dialog id="contactDialog"  aria-labelledby="dialogTitle">
                             <h2 id="dialogTitle">Обратная связь</h2>
 
-                            <form id="contactForm" method="dialog" novalidate>
+                            <form id="contactForm"  method="dialog" novalidate>
                                 <div class="form-group">
                                     <label for="name">Имя</label>
                                     <input id="name" name="name" type="text" required minlength="2" autocomplete="given-name">
@@ -92,8 +110,8 @@
                                     <textarea id="message" name="message" rows="4" required></textarea>
                                 </div>
                                 <div class="form-actions">
-                                    <button type="button" id="closeDialog">Закрыть</button>
-                                    <button type="submit">Отправить</button>
+                                    <button type="button" id="closeDialog" class="btn btn--ghost">Закрыть</button>
+                                    <button type="submit" class="btn btn--primary">Отправить</button>
                                 </div>
                             </form>
                         </dialog>
@@ -177,7 +195,7 @@
 
                 // Функция для отправки формы 
                 function submitForm() { 
-                const form = document.getElementById('feedbackForm'); 
+                const form = document.getElementById('contactForm'); 
                 const formData = new FormData(form); 
                 // Простая валидация 
                 if (!form.checkValidity()) { 
@@ -199,21 +217,23 @@
                 form.reset(); 
                 } 
                 // Закрытие модального окна по клику на фон 
-                document.getElementById('contactModal').addEventListener('click', 
-                function(event) { 
+                document.getElementById('contactDialog').addEventListener('click', function(event) { 
                 if (event.target === this) { 
                     this.close(); 
                 } 
                 }); 
-                // Обработка отправки формы через Enter (предотвращаем стандартное 
-                document.getElementById('feedbackForm').addEventListener('keypress', function(event){ 
+                // Обработка отправки формы через Enter 
+                document.getElementById('contactForm').addEventListener('keypress', function(event){ 
                     if (event.key === 'Enter' && event.target.type !== 'textarea') { 
                         event.preventDefault(); 
                     } 
                 });
             </script>
         </div> 
-        <div class="footer">Футер</div>
+        <footer class="footer">
+            <p class="footer__text">&copy; 2024 Мой сайт</p>
+        </footer>
         
+        <script src="../light-dark_toggle.js"></script>
     </body>
 </html>
