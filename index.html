@@ -6,23 +6,7 @@
     <title>Главная - Портфолио</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-    <style>
-        html[data-theme="dark"] {
-            background-color: #121212;
-            color: #e6e6e6;
-        }
-        html[data-theme="dark"] .bg-light {
-            background-color: #1a1a1a !important;
-        }
-        html[data-theme="dark"] .card {
-            background-color: #2d2d2d;
-            border-color: #3d3d3d;
-            color: #e6e6e6;
-        }
-        html[data-theme="dark"] .text-muted {
-            color: #adadad !important;
-        }
-    </style>
+    <link rel="stylesheet" href="style/styles.css">
 </head>
 <body class="bg-light">
     <div class="container-fluid p-0">
@@ -90,16 +74,16 @@
                     <div class="card-body p-4">
                         <div class="row align-items-center">
                             <div class="col-md-3 text-center mb-3 mb-md-0">
-                                <img src="images/photo.jpg" alt="Фото студента" class="img-fluid rounded-circle" style="width: 150px; height: 150px; object-fit: cover;">
+                                <img src="/images/pop-cat.gif"    alt="Фото студента" class="img-fluid rounded-circle" style="width: 150px; height: 150px; object-fit: cover;">
                             </div>
                             <div class="col-md-9">
-                                <h2 class="card-title h4 text-primary">Иванов Иван Иванович</h2>
+                                <h2 class="card-title h4 text-primary">Лебедев Александр Михайлович</h2>
                                 <p class="card-text text-muted mb-2">
                                     <i class="bi bi-bookmark-check-fill text-primary"></i>
-                                    Студент группы ЭФБО-01-22
+                                    Студент группы ЭФБО-17-24
                                 </p>
                                 <p class="card-text">
-                                    Факультет информационных технологий, специальность "Веб-разработка"
+                                    Факультет информационных технологий, специальность "Фуллстэк разработка"
                                 </p>
                                 <div class="d-flex gap-2 flex-wrap">
                                     <span class="badge bg-primary">HTML/CSS</span>
@@ -271,34 +255,6 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        function initTheme() {
-            const themeToggle = document.getElementById('themeToggle');
-            const themeIcon = document.getElementById('themeIcon');
-            
-            if (!themeToggle) return;
-            
-            const currentTheme = localStorage.getItem('theme') || 'light';
-            document.documentElement.setAttribute('data-theme', currentTheme);
-            updateThemeIcon(currentTheme);
-            
-            themeToggle.addEventListener('click', () => {
-                const theme = document.documentElement.getAttribute('data-theme');
-                const newTheme = theme === 'dark' ? 'light' : 'dark';
-                
-                document.documentElement.setAttribute('data-theme', newTheme);
-                localStorage.setItem('theme', newTheme);
-                updateThemeIcon(newTheme);
-            });
-            
-            function updateThemeIcon(theme) {
-                if (themeIcon) {
-                    themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
-                }
-            }
-        }
-        
-        document.addEventListener('DOMContentLoaded', initTheme);
-    </script>
+    <script src="light-dark_toggle.js"></script>
 </body>
 </html>
